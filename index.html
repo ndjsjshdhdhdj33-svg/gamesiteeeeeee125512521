@@ -89,6 +89,11 @@ footer{margin:46px 0 30px;color:var(--muted);font-size:13px;text-align:center}
 .gcard{position:relative}
 @media (min-width:1200px){body{padding-right:356px}.side{position:fixed;top:16px;right:16px;bottom:16px;width:330px;margin:0;overflow:auto}.side .chatc{height:auto;flex:1;min-height:260px}.side .pcard:last-child{flex:1;display:flex;flex-direction:column}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+.bankcard{grid-column:1/-1;background:linear-gradient(112deg,#221638,#1b1b31 60%,#17182a);align-items:stretch}
+.bankcard .gimg{background-image:url(img/heist.jpg);background-position:50% 44%}
+.bankcard small{font:700 11px "Golos Text",sans-serif;border:1px solid #ee73b6;color:#ff8ac5;border-radius:6px;padding:2px 6px;vertical-align:middle;white-space:nowrap}
+@media(min-width:821px){.bankcard{display:grid;grid-template-columns:46% 1fr}.bankcard .gimg{height:100%;min-height:208px}.bankcard .gbody{justify-content:center;padding:24px;gap:8px}.bankcard b{font-size:23px}.bankcard span{font-size:15px}.bankcard .lobby-mark{font-size:11px}}
 </style>
 </head>
 <body>
@@ -133,6 +138,7 @@ footer{margin:46px 0 30px;color:var(--muted);font-size:13px;text-align:center}
   </article>
 
   <div class="grid" style="margin-top:16px">
+    <a class="gcard bankcard" href="heist/"><span class="lobby-mark" hidden>👥 все за мной</span><div class="gimg"></div><div class="gbody"><b>Ограбление века <small>новинка</small></b><span>Соберите добычу и успейте к фургону. Положишь бриллиант в общий мешок или оставишь себе? От 2 до 8 игроков, с друзьями или ботами.</span><em>▶ Играть</em></div></a>
     <a class="gcard" href="shashki/"><span class="lobby-mark" hidden>👥 все за мной</span><div class="gimg" style="background-image:url(img/shashki.jpg)"></div><div class="gbody"><b>Русские шашки</b><span>С компьютером (3 уровня), вдвоём или онлайн с другом по ссылке.</span><em>▶ Играть</em></div></a>
     <a class="gcard" href="morskoy-boy/"><span class="lobby-mark" hidden>👥 все за мной</span><div class="gimg" style="background-image:url(img/sea.jpg)"></div><div class="gbody"><b>Морской бой</b><span>Свой флот и размер поля. С компьютером или онлайн с другом.</span><em>▶ Играть</em></div></a>
     <a class="gcard" href="bombohomyaki/"><span class="lobby-mark" hidden>👥 все за мной</span><div class="gimg" style="background-image:url(img/bombo.jpg)"></div><div class="gbody"><b>Бомбохомяки <small style="font-family:Golos Text,sans-serif;font-size:11px;color:#ff9a2e;border:1px solid #ff9a2e;border-radius:6px;padding:1px 5px;vertical-align:middle">бета</small></b><span>Пошаговая артиллерия: хомяки в касках, разрушаемая карта, ветер.</span><em>▶ Играть</em></div></a>
@@ -148,7 +154,7 @@ footer{margin:46px 0 30px;color:var(--muted);font-size:13px;text-align:center}
     <div><b>3</b><span>Когда все зашли, хозяин комнаты жмёт «Старт». Можно и по-старому: в игре вкладка «Онлайн» и код.</span></div>
   </div>
 
-  <footer>Игротека · сделано для игры с друзьями · <span style="opacity:.6">версия 26.10-лобби-3</span></footer>
+  <footer>Игротека · сделано для игры с друзьями · <span style="opacity:.6">8 игр</span></footer>
 </div>
 <script>
 window.FIREBASE_CONFIG = {
@@ -164,8 +170,8 @@ window.FIREBASE_CONFIG = {
 <script>
 /* ===== Игротека: общее лобби сайта (party) ===== */
 const PARTY=(()=>{
-  const GAMES={mashinki:'Машинки',shashki:'Русские шашки','morskoy-boy':'Морской бой',bombohomyaki:'Бомбохомяки','blef-bar':'Блеф-бар',tanchiki:'Танчики',durak:'Дурак'};
-  const ROOMKEY={mashinki:'mashinki-room',shashki:'shashki-room','morskoy-boy':'sea-room',bombohomyaki:'hamsters-room','blef-bar':'bluff-room',tanchiki:'tanks-room',durak:'durak-room'};
+  const GAMES={mashinki:'Машинки',shashki:'Русские шашки','morskoy-boy':'Морской бой',bombohomyaki:'Бомбохомяки','blef-bar':'Блеф-бар',tanchiki:'Танчики',durak:'Дурак',heist:'Ограбление века'};
+  const ROOMKEY={mashinki:'mashinki-room',shashki:'shashki-room','morskoy-boy':'sea-room',bombohomyaki:'hamsters-room','blef-bar':'bluff-room',tanchiki:'tanks-room',durak:'durak-room',heist:'heist-room'};
   const ls={ get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }, set(k,v){ try{ v==null?localStorage.removeItem(k):localStorage.setItem(k,v); }catch(e){} } };
   let rt=null, db=null;
   try{ if(window.firebase&&window.FIREBASE_CONFIG&&window.FIREBASE_CONFIG.databaseURL){ const app=firebase.apps.length?firebase.app():firebase.initializeApp(window.FIREBASE_CONFIG); rt=app.database(); } }catch(e){ console.error(e); }
@@ -262,6 +268,7 @@ document.addEventListener('click',e=>{ const a=e.target.closest('a[href]'); if(!
 function setChat(t){ chatTab=t; $('tabParty').classList.toggle('on',t==='party'); $('tabSite').classList.toggle('on',t==='site'); if(!db){ $('chatList').innerHTML='<li class="ce">Чат недоступен: нет связи с базой</li>'; return; }
   chatStart(t==='party'&&myCode?'partychat/'+myCode:'sitechat/main'); }
 $('tabParty').onclick=()=>{ if(party) setChat('party'); }; $('tabSite').onclick=()=>setChat('site');
+if(location.protocol==='file:')document.querySelector('.bankcard').href='heist/index.html';
 /* boot */
 { let inv=new URLSearchParams(location.search).get('party'); if(inv&&!/^[A-Za-z0-9]{4}$/.test(inv)){ history.replaceState(null,'',location.pathname); inv=null; } if(inv&&inv!=='go'){ history.replaceState(null,'',location.pathname); if(myName) joinCode(inv,true); else { $('pCode').value=inv.toUpperCase(); perr('Вас позвали в лобби '+inv.toUpperCase()+' — введите имя и нажмите «Войти».'); $('pName').focus(); } }
   else if(myCode){ bornAt=Date.now(); startWatch(); } }
