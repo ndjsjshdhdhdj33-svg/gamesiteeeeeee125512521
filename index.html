@@ -99,6 +99,7 @@ footer{margin:46px 0 30px;color:var(--muted);font-size:13px;text-align:center}
 .begcard .gimg{background:linear-gradient(180deg,#3d2d6b 0%,#9e487a 42%,#f58a51 78%,#ffd27d 100%)}
 .begcard .gimg svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .begcard .gimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;z-index:1}
+.castlecard .gimg{background:url(img/castlerush.jpg) center/cover no-repeat,linear-gradient(135deg,#2b1e4a,#4c2459 55%,#7c3a3a)}
 </style>
 </head>
 <body>
@@ -214,6 +215,17 @@ footer{margin:46px 0 30px;color:var(--muted);font-size:13px;text-align:center}
       </div>
     </a>
 
+    <!-- Новая игра: Castle Rush (папка castlerush/) -->
+    <a class="gcard castlecard" href="castlerush/">
+      <span class="lobby-mark" hidden>👥 все за мной</span>
+      <div class="gimg"></div>
+      <div class="gbody">
+        <b>Castle Rush <small style="font-family:Golos Text,sans-serif;font-size:11px;color:#ff9a2e;border:1px solid #ff9a2e;border-radius:6px;padding:1px 5px;vertical-align:middle">новинка</small></b>
+        <span>Защищай и штурмуй замки! Играй соло, с ботами или онлайн с друзьями.</span>
+        <em>▶ Играть</em>
+      </div>
+    </a>
+
     <a class="gcard" href="shashki/"><span class="lobby-mark" hidden>👥 все за мной</span><div class="gimg" style="background-image:url(img/shashki.jpg)"></div><div class="gbody"><b>Русские шашки</b><span>С компьютером (3 уровня), вдвоём или онлайн с другом по ссылке.</span><em>▶ Играть</em></div></a>
     <a class="gcard" href="morskoy-boy/"><span class="lobby-mark" hidden>👥 все за мной</span><div class="gimg" style="background-image:url(img/sea.jpg)"></div><div class="gbody"><b>Морской бой</b><span>Свой флот и размер поля. С компьютером или онлайн с другом.</span><em>▶ Играть</em></div></a>
     <a class="gcard" href="bombohomyaki/"><span class="lobby-mark" hidden>👥 все за мной</span><div class="gimg" style="background-image:url(img/bombo.jpg)"></div><div class="gbody"><b>Бомбохомяки <small style="font-family:Golos Text,sans-serif;font-size:11px;color:#ff9a2e;border:1px solid #ff9a2e;border-radius:6px;padding:1px 5px;vertical-align:middle">бета</small></b><span>Пошаговая артиллерия: хомяки в касках, разрушаемая карта, ветер.</span><em>▶ Играть</em></div></a>
@@ -229,7 +241,7 @@ footer{margin:46px 0 30px;color:var(--muted);font-size:13px;text-align:center}
     <div><b>3</b><span>Когда все зашли, хозяин комнаты жмёт «Старт». Можно и по-старому: в игре вкладка «Онлайн» и код.</span></div>
   </div>
 
-  <footer>Игротека · сделано для игры с друзьями · <span style="opacity:.6">9 игр</span></footer>
+  <footer>Игротека · сделано для игры с друзьями · <span style="opacity:.6">10 игр</span></footer>
 </div>
 <script>
 window.FIREBASE_CONFIG = {
@@ -245,8 +257,8 @@ window.FIREBASE_CONFIG = {
 <script>
 /* ===== Игротека: общее лобби сайта (party) ===== */
 const PARTY=(()=>{
-  const GAMES={mashinki:'Машинки',shashki:'Русские шашки','morskoy-boy':'Морской бой',bombohomyaki:'Бомбохомяки','blef-bar':'Блеф-бар',tanchiki:'Танчики',durak:'Дурак',heist:'Ограбление века',beg:'Бег в гору 3D'};
-  const ROOMKEY={mashinki:'mashinki-room',shashki:'shashki-room','morskoy-boy':'sea-room',bombohomyaki:'hamsters-room','blef-bar':'bluff-room',tanchiki:'tanks-room',durak:'durak-room',heist:'heist-room',beg:'beg-room'};
+  const GAMES={mashinki:'Машинки',shashki:'Русские шашки','morskoy-boy':'Морской бой',bombohomyaki:'Бомбохомяки','blef-bar':'Блеф-бар',tanchiki:'Танчики',durak:'Дурак',heist:'Ограбление века',beg:'Бег в гору 3D',castlerush:'Castle Rush'};
+  const ROOMKEY={mashinki:'mashinki-room',shashki:'shashki-room','morskoy-boy':'sea-room',bombohomyaki:'hamsters-room','blef-bar':'bluff-room',tanchiki:'tanks-room',durak:'durak-room',heist:'heist-room',beg:'beg-room',castlerush:'castlerush-room'};
   const ls={ get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }, set(k,v){ try{ v==null?localStorage.removeItem(k):localStorage.setItem(k,v); }catch(e){} } };
   let rt=null, db=null;
   try{ if(window.firebase&&window.FIREBASE_CONFIG&&window.FIREBASE_CONFIG.databaseURL){ const app=firebase.apps.length?firebase.app():firebase.initializeApp(window.FIREBASE_CONFIG); rt=app.database(); } }catch(e){ console.error(e); }
@@ -346,6 +358,7 @@ $('tabParty').onclick=()=>{ if(party) setChat('party'); }; $('tabSite').onclick=
 if(location.protocol==='file:'){
   document.querySelector('.bankcard').href='heist/index.html';
   document.querySelector('.begcard').href='beg/index.html';
+  document.querySelector('.castlecard').href='castlerush/index.html';
 }
 /* boot */
 { let inv=new URLSearchParams(location.search).get('party'); if(inv&&!/^[A-Za-z0-9]{4}$/.test(inv)){ history.replaceState(null,'',location.pathname); inv=null; } if(inv&&inv!=='go'){ history.replaceState(null,'',location.pathname); if(myName) joinCode(inv,true); else { $('pCode').value=inv.toUpperCase(); perr('Вас позвали в лобби '+inv.toUpperCase()+' — введите имя и нажмите «Войти».'); $('pName').focus(); } }
