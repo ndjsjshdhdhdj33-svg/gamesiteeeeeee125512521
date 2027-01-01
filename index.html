@@ -100,6 +100,8 @@ footer{margin:46px 0 30px;color:var(--muted);font-size:13px;text-align:center}
 .begcard .gimg svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .begcard .gimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;z-index:1}
 .castlecard .gimg{background:url(img/castlerush.jpg) center/cover no-repeat,linear-gradient(135deg,#2b1e4a,#4c2459 55%,#7c3a3a)}
+.ostrovacard .gimg{background:url(img/ostrova.webp) center/min(102%,420px) auto no-repeat,radial-gradient(ellipse at center,#275384,#0a1934 80%)}
+.ostrovacard small{font:700 11px "Golos Text",sans-serif;color:#8ee4ff;border:1px solid currentColor;border-radius:6px;padding:1px 5px;vertical-align:middle}
 </style>
 </head>
 <body>
@@ -226,6 +228,16 @@ footer{margin:46px 0 30px;color:var(--muted);font-size:13px;text-align:center}
       </div>
     </a>
 
+    <!-- У «Островов» свои комнаты по коду, без общего лобби сайта. -->
+    <a class="gcard ostrovacard" href="ostova/">
+      <div class="gimg"></div>
+      <div class="gbody">
+        <b>Острова <small>новинка</small></b>
+        <span>Выводи стражей из замка и захватывай клетки. Онлайн для 2–4 игроков по коду из игры.</span>
+        <em>▶ Играть</em>
+      </div>
+    </a>
+
     <a class="gcard" href="shashki/"><span class="lobby-mark" hidden>👥 все за мной</span><div class="gimg" style="background-image:url(img/shashki.jpg)"></div><div class="gbody"><b>Русские шашки</b><span>С компьютером (3 уровня), вдвоём или онлайн с другом по ссылке.</span><em>▶ Играть</em></div></a>
     <a class="gcard" href="morskoy-boy/"><span class="lobby-mark" hidden>👥 все за мной</span><div class="gimg" style="background-image:url(img/sea.jpg)"></div><div class="gbody"><b>Морской бой</b><span>Свой флот и размер поля. С компьютером или онлайн с другом.</span><em>▶ Играть</em></div></a>
     <a class="gcard" href="bombohomyaki/"><span class="lobby-mark" hidden>👥 все за мной</span><div class="gimg" style="background-image:url(img/bombo.jpg)"></div><div class="gbody"><b>Бомбохомяки <small style="font-family:Golos Text,sans-serif;font-size:11px;color:#ff9a2e;border:1px solid #ff9a2e;border-radius:6px;padding:1px 5px;vertical-align:middle">бета</small></b><span>Пошаговая артиллерия: хомяки в касках, разрушаемая карта, ветер.</span><em>▶ Играть</em></div></a>
@@ -241,7 +253,7 @@ footer{margin:46px 0 30px;color:var(--muted);font-size:13px;text-align:center}
     <div><b>3</b><span>Когда все зашли, хозяин комнаты жмёт «Старт». Можно и по-старому: в игре вкладка «Онлайн» и код.</span></div>
   </div>
 
-  <footer>Игротека · сделано для игры с друзьями · <span style="opacity:.6">10 игр</span></footer>
+  <footer>Игротека · сделано для игры с друзьями · <span style="opacity:.6">11 игр</span></footer>
 </div>
 <script>
 window.FIREBASE_CONFIG = {
@@ -359,6 +371,7 @@ if(location.protocol==='file:'){
   document.querySelector('.bankcard').href='heist/index.html';
   document.querySelector('.begcard').href='beg/index.html';
   document.querySelector('.castlecard').href='castlerush/index.html';
+  document.querySelector('.ostrovacard').href='ostova/index.html';
 }
 /* boot */
 { let inv=new URLSearchParams(location.search).get('party'); if(inv&&!/^[A-Za-z0-9]{4}$/.test(inv)){ history.replaceState(null,'',location.pathname); inv=null; } if(inv&&inv!=='go'){ history.replaceState(null,'',location.pathname); if(myName) joinCode(inv,true); else { $('pCode').value=inv.toUpperCase(); perr('Вас позвали в лобби '+inv.toUpperCase()+' — введите имя и нажмите «Войти».'); $('pName').focus(); } }
