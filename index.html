@@ -102,6 +102,11 @@ footer{margin:46px 0 30px;color:var(--muted);font-size:13px;text-align:center}
 .castlecard .gimg{background:url(img/castlerush.jpg) center/cover no-repeat,linear-gradient(135deg,#2b1e4a,#4c2459 55%,#7c3a3a)}
 .ostrovacard .gimg{background:url(img/ostrova.webp) center/min(102%,420px) auto no-repeat,radial-gradient(ellipse at center,#275384,#0a1934 80%)}
 .ostrovacard small{font:700 11px "Golos Text",sans-serif;color:#8ee4ff;border:1px solid currentColor;border-radius:6px;padding:1px 5px;vertical-align:middle}
+.cybercard{border-color:#2c5670;background:linear-gradient(145deg,#0c1c30,#101729 70%)}
+.cybercard .gimg{background:radial-gradient(ellipse at 50% 35%,#143c5e 0%,#09162b 60%,#040914 100%)}
+.cybercard .gimg svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cybercard .gimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;z-index:1}
+.cybercard small{font:700 11px "Golos Text",sans-serif;color:#42e7fa;border:1px solid #42e7fa;border-radius:6px;padding:1px 5px;vertical-align:middle}
 </style>
 </head>
 <body>
@@ -147,6 +152,89 @@ footer{margin:46px 0 30px;color:var(--muted);font-size:13px;text-align:center}
 
   <div class="grid" style="margin-top:16px">
     <a class="gcard bankcard" href="heist/"><span class="lobby-mark" hidden>👥 все за мной</span><div class="gimg"></div><div class="gbody"><b>Ограбление века <small>новинка</small></b><span>Соберите добычу и успейте к фургону. Положишь бриллиант в общий мешок или оставишь себе? От 2 до 8 игроков, с друзьями или ботами.</span><em>▶ Играть</em></div></a>
+    <!-- Новая игра: Кибер-рейд 3D (папка cyberraid/) -->
+    <a class="gcard cybercard" href="cyberraid/">
+      <span class="lobby-mark" hidden>👥 все за мной</span>
+      <div class="gimg">
+        <svg viewBox="0 0 360 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="crSky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#060f24"/>
+              <stop offset="55%" stop-color="#11284a"/>
+              <stop offset="100%" stop-color="#071222"/>
+            </linearGradient>
+            <linearGradient id="crNeon" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#00f5ff"/>
+              <stop offset="50%" stop-color="#ff2e7a"/>
+              <stop offset="100%" stop-color="#ffb800"/>
+            </linearGradient>
+            <radialGradient id="crGlow" cx="50%" cy="55%" r="55%">
+              <stop offset="0%" stop-color="#00f5ff" stop-opacity="0.32"/>
+              <stop offset="100%" stop-color="#00f5ff" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="360" height="150" fill="url(#crSky)"/>
+          <rect width="360" height="150" fill="url(#crGlow)"/>
+          <!-- Неоновый горизонт мегаполиса -->
+          <g fill="#0c1c36" stroke="#1e446b" stroke-width="1">
+            <rect x="14" y="44" width="28" height="72"/>
+            <rect x="46" y="28" width="24" height="88"/>
+            <rect x="76" y="54" width="32" height="62"/>
+            <rect x="142" y="18" width="34" height="98"/>
+            <rect x="182" y="32" width="26" height="84"/>
+            <rect x="244" y="36" width="30" height="80"/>
+            <rect x="280" y="22" width="34" height="94"/>
+            <rect x="320" y="48" width="28" height="68"/>
+          </g>
+          <!-- Неоновые окна и вывески -->
+          <g opacity="0.85">
+            <rect x="52" y="36" width="12" height="3" fill="#00f5ff"/>
+            <rect x="52" y="46" width="12" height="3" fill="#00f5ff"/>
+            <rect x="149" y="26" width="20" height="4" fill="#ffb800"/>
+            <rect x="149" y="36" width="14" height="3" fill="#ff2e7a"/>
+            <rect x="188" y="42" width="14" height="3" fill="#00f5ff"/>
+            <rect x="288" y="30" width="18" height="4" fill="#ff2e7a"/>
+            <rect x="288" y="42" width="12" height="3" fill="#39ff14"/>
+          </g>
+          <!-- Перспективная неоновая сетка -->
+          <g stroke="#00f5ff" stroke-opacity="0.22" stroke-width="1">
+            <line x1="0" y1="112" x2="360" y2="112"/>
+            <line x1="0" y1="126" x2="360" y2="126"/>
+            <line x1="0" y1="142" x2="360" y2="142"/>
+            <line x1="180" y1="100" x2="30" y2="150"/>
+            <line x1="180" y1="100" x2="110" y2="150"/>
+            <line x1="180" y1="100" x2="180" y2="150"/>
+            <line x1="180" y1="100" x2="250" y2="150"/>
+            <line x1="180" y1="100" x2="330" y2="150"/>
+          </g>
+          <!-- Трасса рейда (100 клеток) -->
+          <path d="M 32 132 Q 105 92 180 112 T 326 88" fill="none" stroke="url(#crNeon)" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="52" cy="122" r="7" fill="#091a30" stroke="#00f5ff" stroke-width="2.5"/>
+          <circle cx="116" cy="105" r="7" fill="#091a30" stroke="#ff2e7a" stroke-width="2.5"/>
+          <circle cx="180" cy="112" r="10" fill="#0b2442" stroke="#00f5ff" stroke-width="3"/>
+          <circle cx="248" cy="107" r="7" fill="#091a30" stroke="#39ff14" stroke-width="2.5"/>
+          <circle cx="316" cy="90" r="9" fill="#2c2108" stroke="#ffb800" stroke-width="3"/>
+          <!-- Парящий 3D-кубик в центре портала -->
+          <g transform="translate(180,76)">
+            <polygon points="0,-20 18,-10 18,10 0,20 -18,10 -18,-10" fill="#0d3559" stroke="#42e7fa" stroke-width="2"/>
+            <polyline points="-18,-10 0,0 18,-10" fill="none" stroke="#42e7fa" stroke-width="1.5"/>
+            <line x1="0" y1="0" x2="0" y2="20" stroke="#42e7fa" stroke-width="1.5"/>
+            <circle cx="0" cy="-10" r="2.2" fill="#fff"/>
+            <circle cx="-8" cy="4" r="2" fill="#fff"/>
+            <circle cx="8" cy="4" r="2" fill="#fff"/>
+            <circle cx="8" cy="11" r="2" fill="#fff"/>
+          </g>
+          <!-- Текстовый бейдж 3D -->
+          <text x="20" y="28" fill="#42e7fa" font-family="Russo One,sans-serif" font-size="13" letter-spacing="1" opacity="0.9">100 КЛЕТОК · 3D</text>
+        </svg>
+        <img src="img/cyberraid.jpg" alt="Кибер-рейд 3D" onerror="this.remove()">
+      </div>
+      <div class="gbody">
+        <b>Кибер-рейд 3D <small>новинка</small></b>
+        <span>Киберпанк-рейд на 100 клеток: оружие, ульты, скрытые мины, скилл-чеки, контратаки и события города. Онлайн до 4 игроков с друзьями или ботами.</span>
+        <em>▶ Играть</em>
+      </div>
+    </a>
 
     <!-- Новая игра: Бег в гору 3D (папка beg/) -->
     <a class="gcard begcard" href="beg/">
@@ -253,7 +341,7 @@ footer{margin:46px 0 30px;color:var(--muted);font-size:13px;text-align:center}
     <div><b>3</b><span>Когда все зашли, хозяин комнаты жмёт «Старт». Можно и по-старому: в игре вкладка «Онлайн» и код.</span></div>
   </div>
 
-  <footer>Игротека · сделано для игры с друзьями · <span style="opacity:.6">11 игр</span></footer>
+  <footer>Игротека · сделано для игры с друзьями · <span style="opacity:.6">12 игр</span></footer>
 </div>
 <script>
 window.FIREBASE_CONFIG = {
@@ -269,8 +357,8 @@ window.FIREBASE_CONFIG = {
 <script>
 /* ===== Игротека: общее лобби сайта (party) ===== */
 const PARTY=(()=>{
-  const GAMES={mashinki:'Машинки',shashki:'Русские шашки','morskoy-boy':'Морской бой',bombohomyaki:'Бомбохомяки','blef-bar':'Блеф-бар',tanchiki:'Танчики',durak:'Дурак',heist:'Ограбление века',beg:'Бег в гору 3D',castlerush:'Castle Rush'};
-  const ROOMKEY={mashinki:'mashinki-room',shashki:'shashki-room','morskoy-boy':'sea-room',bombohomyaki:'hamsters-room','blef-bar':'bluff-room',tanchiki:'tanks-room',durak:'durak-room',heist:'heist-room',beg:'beg-room',castlerush:'castlerush-room'};
+  const GAMES={cyberraid:'Кибер-рейд 3D',mashinki:'Машинки',shashki:'Русские шашки','morskoy-boy':'Морской бой',bombohomyaki:'Бомбохомяки','blef-bar':'Блеф-бар',tanchiki:'Танчики',durak:'Дурак',heist:'Ограбление века',beg:'Бег в гору 3D',castlerush:'Castle Rush'};
+  const ROOMKEY={cyberraid:'cyberraid-room',mashinki:'mashinki-room',shashki:'shashki-room','morskoy-boy':'sea-room',bombohomyaki:'hamsters-room','blef-bar':'bluff-room',tanchiki:'tanks-room',durak:'durak-room',heist:'heist-room',beg:'beg-room',castlerush:'castlerush-room'};
   const ls={ get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }, set(k,v){ try{ v==null?localStorage.removeItem(k):localStorage.setItem(k,v); }catch(e){} } };
   let rt=null, db=null;
   try{ if(window.firebase&&window.FIREBASE_CONFIG&&window.FIREBASE_CONFIG.databaseURL){ const app=firebase.apps.length?firebase.app():firebase.initializeApp(window.FIREBASE_CONFIG); rt=app.database(); } }catch(e){ console.error(e); }
@@ -369,6 +457,7 @@ function setChat(t){ chatTab=t; $('tabParty').classList.toggle('on',t==='party')
 $('tabParty').onclick=()=>{ if(party) setChat('party'); }; $('tabSite').onclick=()=>setChat('site');
 if(location.protocol==='file:'){
   document.querySelector('.bankcard').href='heist/index.html';
+  document.querySelector('.cybercard').href='cyberraid/index.html';
   document.querySelector('.begcard').href='beg/index.html';
   document.querySelector('.castlecard').href='castlerush/index.html';
   document.querySelector('.ostrovacard').href='ostova/index.html';
